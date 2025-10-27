@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <title>WebGIS Pekanbaru - Kepadatan Penduduk</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <div id="topbar">
+    <div class="topbar-left">
+      <img src="assets/img/logo/logo_sinaugis.png" alt="logo" id="logo">
+      <div>
+        <h2>Peta Kepadatan Penduduk Kota Pekanbaru</h2>
+        <p class="subtitle">Sistem Informasi Geografis Interaktif</p>
+      </div>
+    </div>
+    <div class="topbar-stats">
+      <div class="stat-item">
+        <div class="stat-value" id="totalKec">-</div>
+        <div class="stat-label">Kecamatan</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="totalPop">-</div>
+        <div class="stat-label">Total Penduduk</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value" id="avgDensity">-</div>
+        <div class="stat-label">Rata-rata Kepadatan</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Control Panel -->
+  <div id="controls" class="controls">
+    <div class="control-section">
+      <label class="control-label"><i class="fas fa-search"></i> Cari Kecamatan</label>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Ketik nama kecamatan...">
+        <i class="fas fa-search search-icon"></i>
+      </div>
+    </div>
+
+    <div class="control-section">
+      <label class="control-label"><i class="fas fa-filter"></i> Filter Kecamatan</label>
+      <select id="kecSelect">
+        <option value="all">-- Semua Kecamatan --</option>
+      </select>
+    </div>
+
+    <div class="control-section">
+      <label class="control-label"><i class="fas fa-layer-group"></i> Mode Visualisasi</label>
+      <div class="toggle-group">
+        <button class="toggle-btn active" id="btnChoropleth">
+          <i class="fas fa-map"></i> Choropleth
+        </button>
+        <button class="toggle-btn active" id="btnHeatmap">
+          <i class="fas fa-fire"></i> Heatmap
+        </button>
+      </div>
+    </div>
+
+    <div class="control-section">
+      <label class="control-label"><i class="fas fa-chart-bar"></i> Tampilan Data</label>
+      <div class="toggle-group">
+        <button class="toggle-btn active" id="btnLabels">
+          <i class="fas fa-tag"></i> Label
+        </button>
+        <button class="toggle-btn active" id="btnBorders">
+          <i class="fas fa-border-all"></i> Batas
+        </button>
+      </div>
+    </div>
+
+    <div class="control-section">
+      <button id="resetBtn"><i class="fas fa-undo"></i> Reset Tampilan</button>
+      <button id="statsBtn"><i class="fas fa-chart-pie"></i> Lihat Statistik</button>
+    </div>
+  </div>
+
+  <!-- Info Panel -->
+  <div id="infoPanel" class="info-panel" style="display: none;">
+    <div class="info-title">
+      <i class="fas fa-info-circle"></i> Informasi Terpilih
+    </div>
+    <div id="infoPanelContent">
+      <p style="color: #999; text-align: center;">Klik pada peta untuk melihat detail</p>
+    </div>
+  </div>
+
+  <!-- Map Container -->
+  <div id="map"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loading" class="loading-overlay">
+    <div class="spinner"></div>
+    <p>Memuat data...</p>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+  <script src="https://unpkg.com/@turf/turf/turf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
